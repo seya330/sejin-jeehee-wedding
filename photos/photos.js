@@ -34,7 +34,7 @@ window.WEDDING_PHOTOS = [
   "rev-5724.jpg",
   "rev-9607.jpg",
   "rev-9740.jpg",
-  "story-02.jpg",
+  "story-02-evening.jpg",
   "story-04.jpg",
   "story-05.jpg",
   "story-06.jpg",

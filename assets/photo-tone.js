@@ -18,7 +18,7 @@
     '</feComponentTransfer></filter>').join('')+'</defs>';
   document.body.appendChild(svg);
   window.applyStoryTone = (img, name) => {
-    const story=/^story-0([1-8])\.jpg$/.exec(name);
+    const story=/^story-0([1-8])(?:-evening)?\.jpg$/.exec(name);
     if(story && recipes[story[1]]) img.style.filter='url(#story-tone-'+story[1]+')';
   };
 })();
