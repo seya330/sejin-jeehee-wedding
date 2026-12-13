@@ -13239,7 +13239,8 @@ const a89_0x729279=a89_0x1268;(function(_0x1c2c91,_0x4357cd){const _0x147be4=a89
 
 
 <!-- 폴라로이드 사진첩: 사진 원본은 유지하고 종이 프레임만 움직인다. -->
-<script src="photos/photos.js?v=20261214-gallery"></script>
+<script src="assets/photo-tone.js"></script>
+<script src="photos/photos.js?v=20261214-selection"></script>
 <script>
 (function () {
     var strip = document.getElementById('photoStrip');
@@ -13256,6 +13257,11 @@ const a89_0x729279=a89_0x1268;(function(_0x1c2c91,_0x4357cd){const _0x147be4=a89
     var angles = [-4, 3, -2.8, 2.6, -3.2, 1.8, -2.4, 3, -2, 2.8, -2.6, 1.6, -3];
     var cards = [];
     var descriptions = {
+        'story-02.jpg': '노을이 비치는 소파에 손을 포개고 앉은 두 사람',
+        'story-04.jpg': '비눗방울 사이에서 흰 꽃다발을 든 신랑',
+        'story-05.jpg': '비눗방울이 날리는 정원에서 손을 잡은 두 사람',
+        'story-06.jpg': '보랏빛 꽃다발을 내려다보는 신부',
+        'story-08.jpg': '흰 소파에서 마주 보는 두 사람',
         '00-hands.jpg': '나란히 노트북을 쓰는 두 사람의 손',
         '02-wedding.jpg': '창가에 앉은 신랑',
         '13-table.jpg': '꽃다발과 책이 놓인 테이블에서 서로 바라보는 두 사람',
@@ -13352,13 +13358,14 @@ const a89_0x729279=a89_0x1268;(function(_0x1c2c91,_0x4357cd){const _0x147be4=a89
             if (pairSize) imageBox.style.aspectRatio = pairSize[0] + ' / ' + pairSize[1];
             if (!isPair && name === '13-table.jpg') imageBox.style.aspectRatio = '1086 / 1330';
             var image = document.createElement('img');
+            if (window.applyStoryTone) window.applyStoryTone(image, name);
             image.alt = descriptions[name] || (i + 1) + '번째 추억 사진';
             image.width = landscape ? 1600 : 1200;
             image.height = landscape ? 1200 : 1600;
             image.loading = 'lazy';
             image.decoding = 'async';
             image.draggable = false;
-            var source = 'photos/' + encodeURIComponent(name) + '?v=20261214-gallery';
+            var source = 'photos/' + encodeURIComponent(name) + '?v=20261214-selection';
             var settled = false, retried = false;
             function ready() {
                 if (settled) return;
